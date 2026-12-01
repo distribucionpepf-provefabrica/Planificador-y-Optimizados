@@ -1859,6 +1859,66 @@ table.ub-tb{width:100%;border-collapse:collapse;font-size:12.5px}
 .usr-area.co{background:#f3ecfd;color:#6d28d9}
 .usr-area.nada{background:#fff;color:#8a939d;border:1px dashed #cfd5db}
 .usr-ind{display:inline-block;margin-left:5px;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;background:#ebf8ef;color:#15803d;white-space:nowrap}
+/* v45 · Ubicaciones más compacta: indicadores en una línea, la pregunta dentro de la columna de clientes */
+#statsUbic .stat{min-height:0;padding:10px 14px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+#statsUbic .stat .v{font-size:clamp(20px,1.6vw,27px);flex:none}
+#statsUbic .stat .l{font-size:11.5px;line-height:1.25}
+.ub-izq{display:grid;gap:14px;min-width:0}
+/* ¿Es el mismo cliente? */
+.ub-ig{padding:0;overflow:hidden;border-color:#d9dcf5}
+.ub-igh{width:100%;display:flex;align-items:center;gap:10px;border:0;background:#f7f7ff;padding:10px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.ub-ig.abierto .ub-igh{border-bottom:1px solid #e6e7f7}
+.ub-igh:focus-visible{outline:2px solid #3730a3;outline-offset:-2px}
+.ub-ig-ic{flex:none;width:28px;height:28px;border-radius:8px;background:#3730a3;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.ub-ig-t{flex:1 1 auto;min-width:0;display:grid}
+.ub-ig-t b{font-size:13.5px;color:#172029}
+.ub-ig-t small{font-size:11.5px;color:#6b7280;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ub-ig-n{flex:none;font-size:11.5px;font-weight:800;color:#3730a3;background:#e8e9fd;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.ub-ig-n.ok{color:#15803d;background:#ecfdf3}
+.ub-ig-n.urg{color:#9a3412;background:#fff1e0}
+.ub-ig-chev{flex:none;width:18px;height:18px;fill:none;stroke:#6b7280;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.ub-ig.abierto .ub-ig-chev{transform:rotate(180deg)}
+.ub-ig-cuerpo{padding:2px 14px 10px}
+.ub-ig-f{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"par acc" "pis pis";gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid #eef0f3}
+.ub-ig-f.enviando{opacity:.55}
+.ub-ig-par{grid-area:par;display:grid;gap:3px;min-width:0}
+.ub-ig-cli{display:flex;align-items:baseline;gap:8px;min-width:0}
+.ub-ig-cli b{font-size:12.5px;color:#172029;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ub-ig-cli small{flex:none;display:flex;align-items:center;gap:5px;color:#6b7280;font-size:11px;white-space:nowrap}
+.ub-ig-cli.b::before{content:'≈';flex:none;width:14px;color:#3730a3;font-weight:800;margin-right:-2px}
+.ub-ig-cli:not(.b)::before{content:'';flex:none;width:14px;margin-right:-2px}
+.ub-ig-pis{grid-area:pis;display:flex;flex-wrap:wrap;gap:5px;padding-left:20px}
+.ub-ig-pi{font-size:10.5px;font-weight:650;color:#4b5563;background:#f3f4f6;border-radius:5px;padding:2px 7px}
+.ub-ig-pi.fuerte{color:#9a3412;background:#fff1e0}
+.ub-ig-acc{grid-area:acc;display:flex;gap:6px}
+.ub-ig-acc button{border:1px solid #d4d8dd;background:#fff;color:#172029;border-radius:8px;font-size:12px;font-weight:700;height:30px;padding:0 11px;cursor:pointer;white-space:nowrap}
+.ub-ig-acc button:hover{border-color:#9ca3af}
+.ub-ig-acc button.si{background:#3730a3;border-color:#3730a3;color:#fff}
+.ub-ig-acc button.si:hover{background:#2e2890}
+.ub-ig-acc button:disabled{opacity:.55;cursor:wait}
+.ub-ig-pie{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px}
+.ub-ig-mas{border:0;background:none;color:#3730a3;font-weight:700;font-size:12px;cursor:pointer;padding:3px 0}
+.ub-ig-si{margin-left:auto;max-width:100%}
+.ub-ig-si summary{cursor:pointer;font-size:12px;font-weight:700;color:#4b5563;text-align:right;list-style-position:inside}
+.ub-ig-us{display:grid;gap:2px;margin-top:6px}
+.ub-ig-u{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:12px;border-top:1px solid #f1f2f4}
+.ub-ig-u span{flex:1 1 auto;min-width:0}.ub-ig-u i{font-style:normal;color:#6b7280;margin:0 3px}
+.ub-ig-u small{display:block;color:#6b7280;font-size:11px}
+.ub-ig-u button{flex:none;border:1px solid #d4d8dd;background:#fff;color:#b30015;border-radius:8px;font-size:11.5px;font-weight:700;height:26px;padding:0 9px;cursor:pointer}
+.ub-tam{display:block;color:#6b7280;font-size:11.5px;margin-top:2px}
+/* detalle: nombre y acciones en la misma línea */
+.ub-dtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ub-dnom{min-width:0;flex:1 1 220px}
+.ub-dtop .ub-acc{flex:none}
+.ub-mapa{height:300px}
+@media (max-width:760px){
+  #statsUbic{display:grid;grid-template-columns:1fr 1fr}
+  #statsUbic .stat{padding:9px 11px;gap:9px}
+  .ub-igh{flex-wrap:wrap}.ub-ig-t{flex-basis:calc(100% - 70px)}.ub-ig-t small{white-space:normal}
+  .ub-ig-f{grid-template-columns:1fr;grid-template-areas:"par" "pis" "acc"}
+  .ub-ig-cli{flex-wrap:wrap;row-gap:0}.ub-ig-cli b{white-space:normal}
+  .ub-ig-acc button{flex:1}
+}
 </style>
 </head>
 <body>
@@ -3375,7 +3435,7 @@ const NUBE_URL_KEY='prove_nube_url';
    "Configurar servidor" y ese valor manda sobre este. */
 /* Sello de version: sirve para saber, sin adivinar, que archivo esta corriendo
    realmente el navegador (GitHub Pages y el cache del movil suelen servir uno viejo). */
-const APP_VERSION='2026-11-22 · planificador-44';
+const APP_VERSION='2026-11-30 · planificador-45';
 const NUBE_URL_DEFECTO='https://script.google.com/macros/s/AKfycbzh72H0j_OxcQAltoltMq3TY8MYlzxYCgCyKor37VX1k7X1KAbsLZHLuamN3CntccwElA/exec';
 const SESION_KEY='prove_sesion';
 let sesion={usuario:'',clave:'',rol:'',nombre:''};
@@ -4148,10 +4208,33 @@ document.getElementById('btnExport').addEventListener('click',()=>{
 });
 
 /* ===================== OPTIMIZACIÓN GPS ===================== */
-function normCli(s){return (s||'').toString().trim().toUpperCase()
-  .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-  .replace(/[.,]/g,'').replace(/\b(S A C|SAC|SA|SRL|S R L|EIRL|E I R L|SCRL|S C R L|SOCIEDAD ANONIMA CERRADA|SOCIEDAD ANONIMA|CERRADA)\b/g,'')
-  .replace(/\s+/g,' ').trim();}
+/* ===================== v45 · UN SOLO NOMBRE POR CLIENTE (Apps Script v14.5) =====================
+   La MISMA regla en el Planificador, Mi Ruta, Seguimiento y el Apps Script (si se cambia, cambiar las 4):
+   mayúsculas, sin tildes ni signos ni espacios, y sin la forma de empresa SOLO al final del nombre.
+   «NERY GROUP», «NERY GROUP S.A.C.» y «Nery Group SAC» son el mismo cliente; «INDUSTRIAS CIAL» e
+   «INDUSTRIAS MIAN» no. Los nombres mal escritos se unen solo con el «Sí» del supervisor (CLI_ALIAS). */
+const CLI_FORMAS=[
+  ['EMPRESA','INDIVIDUAL','DE','RESPONSABILIDAD','LIMITADA'],['SOCIEDAD','COMERCIAL','DE','RESPONSABILIDAD','LIMITADA'],
+  ['EMPRESA','DE','RESPONSABILIDAD','LIMITADA'],['SOCIEDAD','ANONIMA','CERRADA'],['SOCIEDAD','ANONIMA','CERRRADA'],
+  ['SOCIEDAD','ANONIMA','ABIERTA'],['SOCIEDAD','ANONIMA'],['SOCIEDAD','COMERCIAL','DE'],['EMPRESA','INDIVIDUAL'],
+  ['S','A','C'],['SAC'],['S','A','A'],['SAA'],['S','A'],['SA'],['E','I','R','L'],['EIRL'],
+  ['S','R','L'],['SRL'],['S','C','R','L'],['SCRL']].map(f=>f.join(' '));
+const CLI_MEMO=new Map();
+function cliBase(s){
+  const t0=String(s==null?'':s);if(CLI_MEMO.has(t0))return CLI_MEMO.get(t0);
+  const t=t0.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Z0-9]+/g,' ').trim();
+  let out='';
+  if(t){
+    let w=t.split(' ');const o=w.slice();let c=true;
+    while(c&&w.length){c=false;for(const f of CLI_FORMAS){const n=f.split(' ').length;if(w.length>n&&w.slice(-n).join(' ')===f){w=w.slice(0,-n);c=true;break;}}}
+    out=w.join('')||o.join('');
+  }
+  CLI_MEMO.set(t0,out);return out;
+}
+let CLI_ALIAS={};                         // «¿Es el mismo cliente?» = Sí  (base -> nombre común), lo manda el Apps Script
+function cliClave(s){const b=cliBase(s);return CLI_ALIAS[b]||b;}
+/* v45: base GPS, Ubicaciones y búsqueda usan la regla única */
+function normCli(s){return cliClave(s);}
 
 function sheetUrls(url){
   url=url.trim();
@@ -4241,7 +4324,7 @@ function cruzarCoords(){
    · Optimizar GPS: las paradas SIN coordenada toman sola la ubicación confirmada (la base GPS de Sheets
      y lo puesto a mano tienen prioridad). Después el orden se ajusta a mano como siempre.
    · Pestaña "Ubicaciones": lo aprendido, cliente por cliente, con sus registros en el mapa. */
-const UBC={mapa:{},lista:[],resumen:null,meta:5,radio:100,t:0,cargando:null,sinServidor:false,error:'',filtro:'todos',q:'',sel:'',mapaL:null};
+const UBC={iguales:null,igVer:false,mapa:{},lista:[],resumen:null,meta:5,radio:100,t:0,cargando:null,sinServidor:false,error:'',filtro:'todos',q:'',sel:'',mapaL:null};
 function normDist(s){return String(s||'').trim().toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ');}
 function claveCli(p){return normCli(p.CLIENTES)+'|'+normDist(p.DISTRITO);}
 function ubcVista(v){const el=document.getElementById('view-'+v);return !!el&&el.classList.contains('active');}
@@ -4256,6 +4339,8 @@ function completarMiRuta(){
 }
 function ubcAplicar(d){
   UBC.lista=d.lista||[];UBC.resumen=d.resumen||null;UBC.meta=d.meta||5;UBC.radio=d.radio||100;UBC.t=Date.now();UBC.error='';
+  /* v45: lo respondido en «¿Es el mismo cliente?» (Apps Script v14.5; con uno anterior no hay pregunta) */
+  CLI_ALIAS=d.alias&&typeof d.alias==='object'?d.alias:{};UBC.iguales=Array.isArray(d.iguales)?d.iguales:null;
   UBC.mapa={};UBC.lista.forEach(x=>{if(x.lat!=null&&isFinite(x.lat)&&isFinite(x.lng))UBC.mapa[x.clave]=x;});
 }
 /* v44: huella de lo que se ve, para saber si algo cambió de verdad */
@@ -4300,9 +4385,116 @@ function renderUbicSuave(detalle){
   renderUbicTabla();
   const tw2=cont.querySelector('.ub-tw');if(tw2)tw2.scrollTop=sc;
   if(detalle)renderUbicDet();
+  renderUbicIguales();
   window.scrollTo(0,ws);
 }
 
+/* ---------- v45 · «¿Es el mismo cliente?» (dentro de Ubicaciones, solo el supervisor) ----------
+   Pares de nombres PARECIDOS del mismo distrito (de lo aprendido por Mi Ruta y de la ruta abierta) que la
+   regla única no une sola: «INDUTRIAS RAMOS» / «INDUSTRIAS RAMOS E.I.R.L.». Con «Sí» quedan como un solo
+   cliente en todas las apps; con «No» no se vuelve a preguntar. Lo unido se puede separar. */
+function ubLev(a,b){
+  if(a===b)return 0;let p=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c.push(Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)));p=c;}
+  return p[b.length];
+}
+function ubFacBase(f){const m=String(f||'').trim().match(/^(\d{6,})-\d{1,2}$/);return m?m[1]:'';}
+function ubParecidos(){
+  if(!UBC.iguales)return [];
+  const por=new Map();
+  const add=(nombre,dist,ex)=>{
+    const nm=String(nombre||'').trim(),b=cliBase(nm),dk=normDist(dist);if(!b||!dk)return;
+    const k=cliClave(nm);let m=por.get(dk);if(!m){m=new Map();por.set(dk,m);}
+    let x=m.get(k);if(!x){x={k,dist:String(dist||'').trim(),nombres:new Map(),bases:new Set(),reg:0,ruta:false,units:new Set(),facts:new Set()};m.set(k,x);}
+    x.bases.add(b);x.nombres.set(nm,(x.nombres.get(nm)||0)+(ex.peso||1));
+    if(ex.reg)x.reg+=ex.reg;if(ex.unit){x.ruta=true;x.units.add(ex.unit);}if(ex.fac)x.facts.add(ex.fac);
+  };
+  UBC.lista.forEach(x=>{const ns=x.nombres&&x.nombres.length?x.nombres:[x.cliente];ns.forEach((n,i)=>add(n,x.distrito,{reg:i?0:(x.registros||0),peso:i?1:2}));});
+  pedidos.filter(p=>p.unitId&&!p.baja).forEach(p=>add(p.CLIENTES,p.DISTRITO,{unit:p.unitId,fac:String(p.FACTURA||'').trim()}));
+  const resp=new Set(UBC.iguales.map(r=>r.a+'|'+r.b));
+  const contestado=(A,B)=>{for(const a of A.bases)for(const b of B.bases)if(resp.has(a<b?a+'|'+b:b+'|'+a))return true;return false;};
+  const out=[];
+  por.forEach(m=>{
+    const xs=[...m.values()];
+    xs.forEach(x=>{x.nom=[...x.nombres.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0][0];});
+    for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++){
+      const A=xs[i],B=xs[j],a=A.k,b=B.k,mx=Math.max(a.length,b.length);
+      const pre=Math.min(a.length,b.length)>=5&&(a.startsWith(b)||b.startsWith(a));
+      if(!pre&&Math.abs(a.length-b.length)>mx*.15+1)continue;
+      const sim=pre?0:1-ubLev(a,b)/mx;
+      if(!pre&&sim<.85)continue;
+      if(contestado(A,B))continue;
+      const rep=[...A.facts].some(f=>[...B.facts].some(g=>(ubFacBase(f)&&ubFacBase(f)===g)||(ubFacBase(g)&&ubFacBase(g)===f)));
+      const mismoCam=[...A.units].some(u=>B.units.has(u));
+      out.push({A,B,pre,sim,rep,mismoCam,prio:(mismoCam?8:0)+(rep?4:0)+(A.ruta||B.ruta?2:0)+(pre?.5:sim)});
+    }
+  });
+  return out.sort((p,q)=>q.prio-p.prio||p.A.nom.localeCompare(q.A.nom));
+}
+function ubIgSub(x){return `${x.reg?' · '+x.reg+' registro'+(x.reg===1?'':'s'):''}${x.ruta?'<span class="ub-ruta">en la ruta</span>':''}`;}
+function ubIgPistas(p){
+  const t=[];
+  if(p.mismoCam)t.push('<span class="ub-ig-pi fuerte">Van en el mismo camión: Mi Ruta los mostraría como dos paradas</span>');
+  if(p.rep)t.push('<span class="ub-ig-pi">Una es la factura reprogramada de la otra (-N)</span>');
+  t.push(`<span class="ub-ig-pi">${p.pre?'Un nombre contiene al otro':'Se escriben casi igual'}</span>`);
+  return t.join('');
+}
+function ubNombresTxt(x){
+  if(!x||!x.nombres||x.nombres.length<2)return '';
+  const otros=x.nombres.filter(n=>n!==x.cliente);
+  return `<small class="ub-tam">También escrito: ${otros.map(esc).join(' · ')}</small>`;
+}
+function renderUbicIguales(){
+  const el=document.getElementById('ubIguales');if(!el)return;
+  if(!(sesion&&sesion.rol==='admin')||!UBC.iguales){el.innerHTML='';return;}
+  const ps=ubParecidos(),si=UBC.iguales.filter(r=>r.r==='SI');
+  if(!ps.length&&!si.length){el.innerHTML='';return;}
+  if(UBC.igAbierto==null){let g=null;try{g=localStorage.getItem('ub_ig_abierto');}catch(e){}UBC.igAbierto=g==null?true:g==='1';}
+  const abierto=UBC.igAbierto,ver=UBC.igVer?ps:ps.slice(0,3);
+  const urg=ps.filter(p=>p.mismoCam).length;
+  el.innerHTML=`<section class="ub-card ub-ig${abierto?' abierto':''}" aria-label="¿Es el mismo cliente?">
+    <button type="button" class="ub-igh" id="ubIgTog" aria-expanded="${abierto}">
+      <span class="ub-ig-ic" aria-hidden="true">≈</span>
+      <span class="ub-ig-t"><b>¿Es el mismo cliente?</b><small>Nombres parecidos del mismo distrito. Nada se une sin tu respuesta.</small></span>
+      ${urg?`<span class="ub-ig-n urg">${urg} en la ruta abierta</span>`:''}
+      <span class="ub-ig-n${ps.length?'':' ok'}">${ps.length?ps.length+' por revisar':'Todo revisado'}</span>
+      <svg class="ub-ig-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="ub-ig-cuerpo"${abierto?'':' hidden'}>
+      ${ver.map(p=>`<div class="ub-ig-f" data-i="${ps.indexOf(p)}">
+        <div class="ub-ig-par">
+          <div class="ub-ig-cli"><b title="${escAttr(p.A.nom)}">${esc(p.A.nom)}</b><small>${esc(p.A.dist)}${ubIgSub(p.A)}</small></div>
+          <div class="ub-ig-cli b"><b title="${escAttr(p.B.nom)}">${esc(p.B.nom)}</b><small>${esc(p.B.dist)}${ubIgSub(p.B)}</small></div>
+        </div>
+        <div class="ub-ig-acc"><button type="button" class="si" data-ig="SI">Sí, es el mismo</button><button type="button" data-ig="NO">No, son distintos</button></div>
+        <div class="ub-ig-pis">${ubIgPistas(p)}</div>
+      </div>`).join('')}
+      <div class="ub-ig-pie">
+        ${ps.length>3?`<button type="button" class="ub-ig-mas" id="ubIgMas">${UBC.igVer?'Ver menos':'Ver los '+ps.length}</button>`:'<span></span>'}
+        ${si.length?`<details class="ub-ig-si"${UBC.igSiAbierto?' open':''}><summary>Unidos por ti (${si.length})</summary><div class="ub-ig-us">${si.map((r,i)=>`<div class="ub-ig-u">
+          <span><b>${esc(r.na)}</b> <i>=</i> <b>${esc(r.nb)}</b><small>${esc(r.usuario)} · ${esc(ubFecha(r.fecha))}</small></span>
+          <button type="button" data-sep="${i}">Separar</button></div>`).join('')}</div></details>`:''}
+      </div>
+    </div>
+  </section>`;
+  el.querySelector('#ubIgTog').onclick=()=>{UBC.igAbierto=!UBC.igAbierto;try{localStorage.setItem('ub_ig_abierto',UBC.igAbierto?'1':'0');}catch(e){}renderUbicIguales();};
+  const mas=el.querySelector('#ubIgMas');if(mas)mas.onclick=()=>{UBC.igVer=!UBC.igVer;renderUbicIguales();};
+  const det=el.querySelector('.ub-ig-si');if(det)det.ontoggle=()=>{UBC.igSiAbierto=det.open;};
+  el.querySelectorAll('.ub-ig-f').forEach(f=>{const p=ps[+f.dataset.i];
+    f.querySelectorAll('[data-ig]').forEach(b=>b.onclick=()=>ubIgualResponder(f,p.A.nom,p.B.nom,p.A.dist,b.dataset.ig));});
+  el.querySelectorAll('[data-sep]').forEach(b=>b.onclick=()=>{const r=si[+b.dataset.sep];
+    if(confirm('¿Separar «'+r.na+'» y «'+r.nb+'»?\n\nVolverán a ser dos clientes en todas las apps.'))ubIgualResponder(b.closest('.ub-ig-u'),r.na,r.nb,r.distrito,'NO');});
+}
+async function ubIgualResponder(box,na,nb,dist,resp){
+  box.querySelectorAll('button').forEach(b=>b.disabled=true);box.classList.add('enviando');
+  try{
+    const d=await nubeAccionUsuario({accion:'clienteIgual',nombreA:na,nombreB:nb,distrito:dist,respuesta:resp});
+    ubcAplicar(d);
+    const n=completarMiRuta();if(n&&typeof rutaGeom!=='undefined')rutaGeom={};
+    if(ubcVista('gps')&&typeof renderGps==='function')renderGps();
+    pintarCntUbic();renderUbic();
+  }catch(e){box.querySelectorAll('button').forEach(b=>b.disabled=false);box.classList.remove('enviando');alert('No se guardó: '+e.message);}
+}
 /* ---------- pestaña Ubicaciones ---------- */
 const UBC_MOT={'mismo día':'Mismo día (ya contó uno)',lejos:'Lejos del punto',fuera:'Fuera del punto confirmado','otro punto':'En el otro punto (posible cambio)','antes de reiniciar':'Antes de reiniciar','antes de corregir':'Antes de la corrección',impreciso:'GPS impreciso (más de 100 m)',vieja:'Posición vieja (más de 2 min)',anulado:'Anulado (volvió a EN RUTA)'};
 function ubFecha(f){const s=String(f||'');return s?s.slice(8,10)+'/'+s.slice(5,7)+(s.length>11?' '+s.slice(11,16):''):'—';}
@@ -4339,17 +4531,20 @@ function renderUbic(){
   renderUbicStats();
   cont.innerHTML=`
   <div class="ub-split">
+   <div class="ub-izq">
+    <div id="ubIguales"></div>
     <section class="ub-card ub-lista">
       <div class="ub-h"><h3>Clientes</h3><small>Se confirma con ${UBC.meta} registros en días distintos, a menos de ${UBC.radio} m entre sí · ${r.registros} registros guardados</small></div>
       <div class="ub-bar"><div class="ub-seg" id="ubSeg">${[['todos','Todos'],['confirmada','Confirmados'],['aprendiendo','Aprendiendo'],['cambio','Posible cambio'],['ruta','En la ruta abierta']].map(([k,t])=>`<button type="button" data-f="${k}" class="${UBC.filtro===k?'on':''}">${t}</button>`).join('')}</div>
         <input id="ubQ" type="search" placeholder="Buscar cliente o distrito" value="${escAttr(UBC.q)}" autocomplete="off"></div>
       <div id="ubTabla"></div>
     </section>
+   </div>
     <section class="ub-card ub-det" id="ubDet"></section>
   </div>`;
   cont.querySelectorAll('#ubSeg button').forEach(b=>b.onclick=()=>{UBC.filtro=b.dataset.f;cont.querySelectorAll('#ubSeg button').forEach(x=>x.classList.toggle('on',x===b));renderUbicTabla();});
   const qi=cont.querySelector('#ubQ');qi.oninput=()=>{UBC.q=qi.value;clearTimeout(UBC.tq);UBC.tq=setTimeout(renderUbicTabla,180);};
-  renderUbicTabla();renderUbicDet();
+  renderUbicTabla();renderUbicDet();renderUbicIguales();
 }
 function renderUbicTabla(){
   const el=document.getElementById('ubTabla');if(!el)return;
@@ -4393,7 +4588,11 @@ function renderUbicDet(){
   const pts=x.puntos||[],cuentan=pts.filter(p=>!p.motivo).length;
   const coord=x.lat!=null?x.lat.toFixed(6)+', '+x.lng.toFixed(6):'';
   el.innerHTML=`
-    <div class="ub-h ub-dh"><div><h3>${esc(x.cliente)}</h3><small>${esc(x.distrito)}</small></div>
+    <div class="ub-h ub-dh"><div class="ub-dtop"><div class="ub-dnom"><h3>${esc(x.cliente)}</h3><small>${esc(x.distrito)}</small>${ubNombresTxt(x)}</div>
+      ${sesion&&sesion.rol==='admin'?`<div class="ub-acc" id="ubAcc">
+        <button type="button" data-ub="corregir" title="Pones el punto correcto y queda confirmado desde ya">Corregir</button>
+        ${x.cambio?'<button type="button" class="pri" data-ub="otro" title="La ubicación pasa al punto del aviso">Usar el otro punto</button>':''}
+        <button type="button" class="no" data-ub="reiniciar" title="Olvida lo aprendido y vuelve a 0/5">Reiniciar</button></div>`:''}</div>
       <div class="ub-dm">${ubEstado(x)}${ubProgreso(x)}${x.radio!=null?`<span class="ub-mut">dispersión ± ${x.radio} m</span>`:''}</div>
       ${coord?`<div class="ub-coord"><span>${x.estado==='confirmada'?'Ubicación del cliente':'Punto provisional'}</span><b>${coord}</b>
         <button type="button" id="ubCopiar">Copiar</button><a href="https://www.google.com/maps?q=${x.lat},${x.lng}" target="_blank" rel="noopener">Google Maps</a></div>`:''}
@@ -4402,10 +4601,6 @@ function renderUbicDet(){
       ${x.estado==='confirmada'?'<p class="ub-nota">Se usa sola en Optimizar GPS cuando la parada no tiene coordenada. Las visitas que caen en este punto ya no se guardan; solo las que caen fuera o con GPS dudoso.</p>'
         :`<p class="ub-nota">Le ${UBC.meta-(x.n||0)===1?'falta 1 registro':'faltan '+(UBC.meta-(x.n||0))+' registros'} en el mismo punto para confirmarse. Mientras tanto no se usa en las rutas.</p>`}
       ${x.decision?`<p class="ub-dec">${{reiniciar:'Reiniciada',corregir:'Corregida',otro:'Pasada al otro punto'}[x.decision.tipo]||'Decisión'} por <b>${esc(x.decision.usuario)}</b> el ${esc(ubFecha(x.decision.fecha))}</p>`:''}
-      ${sesion&&sesion.rol==='admin'?`<div class="ub-acc" id="ubAcc">
-        <button type="button" data-ub="corregir" title="Pones el punto correcto y queda confirmado desde ya">Corregir</button>
-        ${x.cambio?'<button type="button" class="pri" data-ub="otro" title="La ubicación pasa al punto del aviso">Usar el otro punto</button>':''}
-        <button type="button" class="no" data-ub="reiniciar" title="Olvida lo aprendido y vuelve a 0/5">Reiniciar</button></div>`:''}
     </div>
     <div class="ub-mapa" id="ubMapa"></div>
     <div class="ub-ley"><span><i class="si"></i>Cuenta</span>${x.cambio?'<span><i class="ot"></i>Otro punto</span>':''}${pts.some(p=>p.motivo)?'<span><i class="no"></i>No cuenta</span>':''}${x.lat!=null?`<span><i class="cen"></i>${x.estado==='confirmada'?'Ubicación':'Punto provisional'} y radio de ${UBC.radio} m</span>`:''}</div>
@@ -7412,7 +7607,7 @@ if (typeof module !== 'undefined') module.exports = IA;
     const normCli=x=>String(x||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'');   // igual que en Mi Ruta
     /* igual que Mi Ruta: mismo cliente y mismo distrito = una parada, aunque sus facturas estén separadas */
     const idxP=new Map();
-    ps.forEach(p=>{const c=normCli(p.CLIENTES),k=c?c+'|'+normCli(p.DISTRITO):'ID'+p.id;let s=idxP.get(k);
+    ps.forEach(p=>{const c=cliClave(p.CLIENTES),k=c?c+'|'+normCli(p.DISTRITO):'ID'+p.id;let s=idxP.get(k);   // v45: regla única, igual que Mi Ruta 44
       if(!s){s={k,peds:[]};idxP.set(k,s);out.push(s);}s.peds.push(p);});
     out.forEach((s,i)=>{s.n=i+1;
       const ords=s.peds.map(p=>{const e=estadoDe(prog,p);return e?+e.ordenVisita||0:0;}).filter(Boolean);
