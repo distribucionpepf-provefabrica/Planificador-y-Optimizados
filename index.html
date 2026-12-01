@@ -1864,47 +1864,65 @@ table.ub-tb{width:100%;border-collapse:collapse;font-size:12.5px}
 #statsUbic .stat .v{font-size:clamp(20px,1.6vw,27px);flex:none}
 #statsUbic .stat .l{font-size:11.5px;line-height:1.25}
 .ub-izq{display:grid;gap:14px;min-width:0}
-/* ¿Es el mismo cliente? */
-.ub-ig{padding:0;overflow:hidden;border-color:#d9dcf5}
-.ub-igh{width:100%;display:flex;align-items:center;gap:10px;border:0;background:#f7f7ff;padding:10px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.ub-ig.abierto .ub-igh{border-bottom:1px solid #e6e7f7}
-.ub-igh:focus-visible{outline:2px solid #3730a3;outline-offset:-2px}
-.ub-ig-ic{flex:none;width:28px;height:28px;border-radius:8px;background:#3730a3;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
-.ub-ig-t{flex:1 1 auto;min-width:0;display:grid}
-.ub-ig-t b{font-size:13.5px;color:#172029}
+/* v45 · «¿Es el mismo cliente?» compacto (una sola línea cuando no hay nada por revisar) */
+.ub-ig{padding:0;overflow:hidden;border-color:#dcdff2}
+.ub-igh{display:flex;align-items:center;gap:10px;background:#f7f7fd;padding:7px 10px 7px 12px}
+.ub-ig.abierto .ub-igh{border-bottom:1px solid #e6e7f3}
+.ub-ig-tog{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none!important;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ub-ig-tog:disabled{cursor:default}
+.ub-ig-tog:focus-visible,.ub-ig-chevb:focus-visible,.ub-ig-n.un:focus-visible{outline:2px solid #3730a3;outline-offset:2px;border-radius:6px}
+.ub-ig-ic{flex:none;width:26px;height:26px;border-radius:7px;background:#3730a3;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.ub-ig-t{min-width:0;display:grid}
+.ub-ig-t b{font-size:13px;color:#172029;line-height:1.2}
 .ub-ig-t small{font-size:11.5px;color:#6b7280;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ub-ig-n{flex:none;font-size:11.5px;font-weight:800;color:#3730a3;background:#e8e9fd;border-radius:999px;padding:3px 9px;white-space:nowrap}
-.ub-ig-n.ok{color:#15803d;background:#ecfdf3}
+.ub-ig-chips{flex:none;display:flex;align-items:center;gap:6px}
+.ub-ig-n{font-size:11.5px;font-weight:800;color:#3730a3;background:#e8e9fd;border-radius:999px;padding:3px 9px;white-space:nowrap;border:0;line-height:1.35}
+.ub-ig-n.ok{color:#15803d;background:#e6f6eb}
 .ub-ig-n.urg{color:#9a3412;background:#fff1e0}
-.ub-ig-chev{flex:none;width:18px;height:18px;fill:none;stroke:#6b7280;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.ub-ig-n.un{cursor:pointer;color:#374151;background:#fff;border:1px solid #d4d8dd;font-family:inherit}
+.ub-ig-n.un:hover,.ub-ig-n.un.on{background:#eef0ff!important;border-color:#b9bdf0;color:#3730a3}
+.ub-ig-chevb{width:28px;height:28px;border:0;border-radius:7px;background:none!important;display:grid;place-items:center;cursor:pointer;padding:0}
+.ub-ig-chevb:hover{background:#eceefb!important}
+.ub-ig-chev{width:18px;height:18px;fill:none;stroke:#6b7280;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 .ub-ig.abierto .ub-ig-chev{transform:rotate(180deg)}
-.ub-ig-cuerpo{padding:2px 14px 10px}
-.ub-ig-f{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"par acc" "pis pis";gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid #eef0f3}
-.ub-ig-f.enviando{opacity:.55}
-.ub-ig-par{grid-area:par;display:grid;gap:3px;min-width:0}
+.ub-ig-cuerpo{padding:0 14px 8px}
+.ub-ig-f{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"par acc" "pis pis";gap:5px 14px;align-items:center;padding:9px 0;border-bottom:1px solid #eef0f3}
+.ub-ig-f:last-of-type{border-bottom:0}
+.ub-ig-f.enviando,.ub-ig-u.enviando{opacity:.55}
+.ub-ig-par{grid-area:par;display:grid;gap:2px;min-width:0}
 .ub-ig-cli{display:flex;align-items:baseline;gap:8px;min-width:0}
 .ub-ig-cli b{font-size:12.5px;color:#172029;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ub-ig-cli small{flex:none;display:flex;align-items:center;gap:5px;color:#6b7280;font-size:11px;white-space:nowrap}
-.ub-ig-cli.b::before{content:'≈';flex:none;width:14px;color:#3730a3;font-weight:800;margin-right:-2px}
-.ub-ig-cli:not(.b)::before{content:'';flex:none;width:14px;margin-right:-2px}
+.ub-ig-cli::before{content:'';flex:none;width:12px}
+.ub-ig-cli.b::before{content:'≈';color:#3730a3;font-weight:800}
 .ub-ig-pis{grid-area:pis;display:flex;flex-wrap:wrap;gap:5px;padding-left:20px}
 .ub-ig-pi{font-size:10.5px;font-weight:650;color:#4b5563;background:#f3f4f6;border-radius:5px;padding:2px 7px}
 .ub-ig-pi.fuerte{color:#9a3412;background:#fff1e0}
 .ub-ig-acc{grid-area:acc;display:flex;gap:6px}
-.ub-ig-acc button{border:1px solid #d4d8dd;background:#fff;color:#172029;border-radius:8px;font-size:12px;font-weight:700;height:30px;padding:0 11px;cursor:pointer;white-space:nowrap}
-.ub-ig-acc button:hover{border-color:#9ca3af}
+.ub-ig-acc button,.ub-ig-u button{border:1px solid #d4d8dd;background:#fff;color:#172029;border-radius:8px;font-size:12px;font-weight:700;height:30px;padding:0 11px;cursor:pointer;white-space:nowrap}
+.ub-ig-acc button:hover,.ub-ig-u button:hover{background:#f6f7f9;border-color:#9ca3af}
 .ub-ig-acc button.si{background:#3730a3;border-color:#3730a3;color:#fff}
-.ub-ig-acc button.si:hover{background:#2e2890}
-.ub-ig-acc button:disabled{opacity:.55;cursor:wait}
-.ub-ig-pie{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px}
-.ub-ig-mas{border:0;background:none;color:#3730a3;font-weight:700;font-size:12px;cursor:pointer;padding:3px 0}
-.ub-ig-si{margin-left:auto;max-width:100%}
-.ub-ig-si summary{cursor:pointer;font-size:12px;font-weight:700;color:#4b5563;text-align:right;list-style-position:inside}
-.ub-ig-us{display:grid;gap:2px;margin-top:6px}
-.ub-ig-u{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:12px;border-top:1px solid #f1f2f4}
-.ub-ig-u span{flex:1 1 auto;min-width:0}.ub-ig-u i{font-style:normal;color:#6b7280;margin:0 3px}
-.ub-ig-u small{display:block;color:#6b7280;font-size:11px}
-.ub-ig-u button{flex:none;border:1px solid #d4d8dd;background:#fff;color:#b30015;border-radius:8px;font-size:11.5px;font-weight:700;height:26px;padding:0 9px;cursor:pointer}
+.ub-ig-acc button.si:hover{background:#2e2890;border-color:#2e2890}
+.ub-ig-acc button:disabled,.ub-ig-u button:disabled{opacity:.55;cursor:wait}
+.ub-ig-mas{display:block;margin:4px 0 2px;border:0;background:none!important;color:#3730a3;font-weight:700;font-size:12px;cursor:pointer;padding:3px 0}
+.ub-ig-mas:hover{text-decoration:underline}
+.ub-ig-us{padding:6px 14px 8px;background:#fcfcfe}
+.ub-ig-cuerpo+.ub-ig-us{border-top:1px solid #eef0f3}
+.ub-ig-ust{font-size:11px;font-weight:700;color:#6b7280;padding:2px 0 4px}
+.ub-ig-u{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:6px 0;border-top:1px solid #f1f2f4}
+.ub-ig-u:first-of-type{border-top:0}
+.ub-ig-un{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:12.5px}
+.ub-ig-un b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#172029}
+.ub-ig-un i{flex:none;font-style:normal;color:#3730a3;font-weight:800}
+.ub-ig-u small{color:#6b7280;font-size:11px;white-space:nowrap}
+.ub-ig-u button{height:28px;color:#b30015}
+@media (max-width:760px){
+  .ub-igh{flex-wrap:wrap}.ub-ig-tog{flex-basis:100%}.ub-ig-t small{white-space:normal}.ub-ig-chips{margin-left:36px;flex-wrap:wrap}
+  .ub-ig-f{grid-template-columns:1fr;grid-template-areas:"par" "pis" "acc"}
+  .ub-ig-cli{flex-wrap:wrap;row-gap:0}.ub-ig-cli b{white-space:normal}
+  .ub-ig-acc button{flex:1}
+  .ub-ig-u{grid-template-columns:1fr auto}.ub-ig-u small{grid-column:1}.ub-ig-un{flex-wrap:wrap}.ub-ig-un b{white-space:normal}
+}
 .ub-tam{display:block;color:#6b7280;font-size:11.5px;margin-top:2px}
 /* detalle: nombre y acciones en la misma línea */
 .ub-dtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -1914,10 +1932,6 @@ table.ub-tb{width:100%;border-collapse:collapse;font-size:12.5px}
 @media (max-width:760px){
   #statsUbic{display:grid;grid-template-columns:1fr 1fr}
   #statsUbic .stat{padding:9px 11px;gap:9px}
-  .ub-igh{flex-wrap:wrap}.ub-ig-t{flex-basis:calc(100% - 70px)}.ub-ig-t small{white-space:normal}
-  .ub-ig-f{grid-template-columns:1fr;grid-template-areas:"par" "pis" "acc"}
-  .ub-ig-cli{flex-wrap:wrap;row-gap:0}.ub-ig-cli b{white-space:normal}
-  .ub-ig-acc button{flex:1}
 }
 </style>
 </head>
@@ -4450,17 +4464,22 @@ function renderUbicIguales(){
   const ps=ubParecidos(),si=UBC.iguales.filter(r=>r.r==='SI');
   if(!ps.length&&!si.length){el.innerHTML='';return;}
   if(UBC.igAbierto==null){let g=null;try{g=localStorage.getItem('ub_ig_abierto');}catch(e){}UBC.igAbierto=g==null?true:g==='1';}
-  const abierto=UBC.igAbierto,ver=UBC.igVer?ps:ps.slice(0,3);
+  const abierto=ps.length>0&&UBC.igAbierto,verSi=!!UBC.igSiAbierto&&si.length>0,ver=UBC.igVer?ps:ps.slice(0,3);
   const urg=ps.filter(p=>p.mismoCam).length;
-  el.innerHTML=`<section class="ub-card ub-ig${abierto?' abierto':''}" aria-label="¿Es el mismo cliente?">
-    <button type="button" class="ub-igh" id="ubIgTog" aria-expanded="${abierto}">
-      <span class="ub-ig-ic" aria-hidden="true">≈</span>
-      <span class="ub-ig-t"><b>¿Es el mismo cliente?</b><small>Nombres parecidos del mismo distrito. Nada se une sin tu respuesta.</small></span>
-      ${urg?`<span class="ub-ig-n urg">${urg} en la ruta abierta</span>`:''}
-      <span class="ub-ig-n${ps.length?'':' ok'}">${ps.length?ps.length+' por revisar':'Todo revisado'}</span>
-      <svg class="ub-ig-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-    </button>
-    <div class="ub-ig-cuerpo"${abierto?'':' hidden'}>
+  el.innerHTML=`<section class="ub-card ub-ig${abierto||verSi?' abierto':''}" aria-label="¿Es el mismo cliente?">
+    <div class="ub-igh">
+      <button type="button" class="ub-ig-tog" id="ubIgTog" ${ps.length?`aria-expanded="${abierto}"`:'disabled'}>
+        <span class="ub-ig-ic" aria-hidden="true">≈</span>
+        <span class="ub-ig-t"><b>¿Es el mismo cliente?</b><small>${ps.length?'Nombres parecidos del mismo distrito. Nada se une sin tu respuesta.':'No hay nombres parecidos por revisar.'}</small></span>
+      </button>
+      <div class="ub-ig-chips">
+        ${urg?`<span class="ub-ig-n urg">${urg} en la ruta abierta</span>`:''}
+        <span class="ub-ig-n${ps.length?'':' ok'}">${ps.length?ps.length+' por revisar':'Todo revisado'}</span>
+        ${si.length?`<button type="button" class="ub-ig-n un${verSi?' on':''}" id="ubIgSi" aria-expanded="${verSi}">Unidos ${si.length}</button>`:''}
+        ${ps.length?`<button type="button" class="ub-ig-chevb" id="ubIgChev" aria-label="${abierto?'Ocultar':'Mostrar'} nombres por revisar"><svg class="ub-ig-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`:''}
+      </div>
+    </div>
+    ${abierto?`<div class="ub-ig-cuerpo">
       ${ver.map(p=>`<div class="ub-ig-f" data-i="${ps.indexOf(p)}">
         <div class="ub-ig-par">
           <div class="ub-ig-cli"><b title="${escAttr(p.A.nom)}">${esc(p.A.nom)}</b><small>${esc(p.A.dist)}${ubIgSub(p.A)}</small></div>
@@ -4469,17 +4488,18 @@ function renderUbicIguales(){
         <div class="ub-ig-acc"><button type="button" class="si" data-ig="SI">Sí, es el mismo</button><button type="button" data-ig="NO">No, son distintos</button></div>
         <div class="ub-ig-pis">${ubIgPistas(p)}</div>
       </div>`).join('')}
-      <div class="ub-ig-pie">
-        ${ps.length>3?`<button type="button" class="ub-ig-mas" id="ubIgMas">${UBC.igVer?'Ver menos':'Ver los '+ps.length}</button>`:'<span></span>'}
-        ${si.length?`<details class="ub-ig-si"${UBC.igSiAbierto?' open':''}><summary>Unidos por ti (${si.length})</summary><div class="ub-ig-us">${si.map((r,i)=>`<div class="ub-ig-u">
-          <span><b>${esc(r.na)}</b> <i>=</i> <b>${esc(r.nb)}</b><small>${esc(r.usuario)} · ${esc(ubFecha(r.fecha))}</small></span>
-          <button type="button" data-sep="${i}">Separar</button></div>`).join('')}</div></details>`:''}
-      </div>
-    </div>
+      ${ps.length>3?`<button type="button" class="ub-ig-mas" id="ubIgMas">${UBC.igVer?'Ver menos':'Ver los '+ps.length}</button>`:''}
+    </div>`:''}
+    ${verSi?`<div class="ub-ig-us"><div class="ub-ig-ust">Unidos por ti · se tratan como un solo cliente en todas las apps</div>${si.map((r,i)=>`<div class="ub-ig-u">
+      <span class="ub-ig-un"><b>${esc(r.na)}</b><i>=</i><b>${esc(r.nb)}</b></span>
+      <small>${esc(r.usuario)} · ${esc(ubFecha(r.fecha))}</small>
+      <button type="button" data-sep="${i}">Separar</button></div>`).join('')}</div>`:''}
   </section>`;
-  el.querySelector('#ubIgTog').onclick=()=>{UBC.igAbierto=!UBC.igAbierto;try{localStorage.setItem('ub_ig_abierto',UBC.igAbierto?'1':'0');}catch(e){}renderUbicIguales();};
+  const tog=()=>{UBC.igAbierto=!UBC.igAbierto;try{localStorage.setItem('ub_ig_abierto',UBC.igAbierto?'1':'0');}catch(e){}renderUbicIguales();};
+  const t=el.querySelector('#ubIgTog');if(t&&ps.length)t.onclick=tog;
+  const c=el.querySelector('#ubIgChev');if(c)c.onclick=tog;
+  const u=el.querySelector('#ubIgSi');if(u)u.onclick=()=>{UBC.igSiAbierto=!UBC.igSiAbierto;renderUbicIguales();};
   const mas=el.querySelector('#ubIgMas');if(mas)mas.onclick=()=>{UBC.igVer=!UBC.igVer;renderUbicIguales();};
-  const det=el.querySelector('.ub-ig-si');if(det)det.ontoggle=()=>{UBC.igSiAbierto=det.open;};
   el.querySelectorAll('.ub-ig-f').forEach(f=>{const p=ps[+f.dataset.i];
     f.querySelectorAll('[data-ig]').forEach(b=>b.onclick=()=>ubIgualResponder(f,p.A.nom,p.B.nom,p.A.dist,b.dataset.ig));});
   el.querySelectorAll('[data-sep]').forEach(b=>b.onclick=()=>{const r=si[+b.dataset.sep];
